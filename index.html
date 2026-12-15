@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retro · mtravisano.io</title>
+  <meta name="description" content="The 2010 portfolio design of Micah Travisano, rebuilt with modern HTML, CSS and JavaScript.">
+  <!-- Favicon: the I/O avatar. Browsers pick the SVG when they can
+       (sharp at any size), the .ico otherwise; iPhones use the PNG. -->
+  <link rel="icon" href="images/favicon.ico" sizes="32x32">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- "defer" runs the script after the HTML is parsed, so it can sit in <head>. -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+<!-- Phones only: opens the drop-down menu (the nav itself is just after the splash). -->
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+  <span class="visually-hidden">Menu</span>
+  <span class="nav-toggle__bars" aria-hidden="true"></span>
+</button>
+
+<!-- Dims the page behind the open menu; tapping it closes the menu. -->
+<div class="nav-scrim" hidden></div>
+
+<main class="panels">
+
+  <!-- ============ INDEX ============ -->
+  <section id="index" class="panel panel--index" aria-label="Home">
+    <nav class="splash" aria-label="Main">
+      <h1 class="splash__title">mtravisano.io</h1>
+      <a class="splash__link splash__link--about"   href="#about">About</a>
+      <a class="splash__link splash__link--design"  href="#design">Design</a>
+      <a class="splash__link splash__link--photos"  href="#photos">Photos</a>
+      <a class="splash__link splash__link--contact" href="#contact">Contact</a>
+      <!-- The 10 empty tiles. Grid auto-placement drops them into
+           whichever cells the named areas above left empty. -->
+      <span class="splash__tile" aria-hidden="true"></span>
+      <span class="splash__tile" aria-hidden="true"></span>
+      <span class="splash__tile" aria-hidden="true"></span>
+      <span class="splash__tile" aria-hidden="true"></span>
+      <span class="splash__tile" aria-hidden="true"></span>
+      <span class="splash__tile" aria-hidden="true"></span>
+      <span class="splash__tile" aria-hidden="true"></span>
+      <span class="splash__tile" aria-hidden="true"></span>
+      <span class="splash__tile" aria-hidden="true"></span>
+      <span class="splash__tile" aria-hidden="true"></span>
+    </nav>
+  </section>
+
+  <!-- The site nav sits right AFTER the splash, so it starts there.
+       position: sticky then pins it to the top as you scroll past.
+       On phones it turns into a single drop-down tile instead. -->
+  <nav id="site-nav" class="site-nav" aria-label="Sections">
+    <ul>
+      <li><a href="#about">about</a></li>
+      <li><a href="#design">design</a></li>
+      <li><a href="#photos">photos</a></li>
+      <li><a href="#contact">contact</a></li>
+      <li><a href="#index">reset</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="panel" aria-labelledby="about-h">
+    <div class="area two-col">
+      <div>
+        <h2 id="about-h" class="header">About</h2>
+        <p><b>Lorem ipsum</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <h3 class="subhead">Lorem Ipsum</h3>
+        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. <a href="#design">Lorem ipsum</a> dolor sit amet, <a href="#contact">consectetur</a> adipiscing elit.</p>
+        <h3 class="subhead">Dolor Sit Amet</h3>
+        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+      </div>
+      <div>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <img class="about-photo" src="images/about/placeholder.jpg" width="450" height="300"
+             alt="Placeholder photo">
+        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. <a href="#photos">Lorem ipsum</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DESIGN ============ -->
+  <section id="design" class="panel panel--design" aria-labelledby="design-h">
+    <div class="area">
+      <h2 id="design-h" class="header">Design</h2>
+      <!-- Galleriffic, rebuilt: a two-area grid (stage + thumbnails).
+           Without JavaScript the thumbnails are plain links and the
+           captions show under them, like the old "noscript" class. -->
+      <div class="viewer" data-viewer>
+        <figure class="viewer__stage">
+          <img src="images/design/design-01.png" width="1200" height="800" alt="Design placeholder">
+          <figcaption><strong>Lorem Ipsum</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</figcaption>
+          <div class="viewer__controls">
+            <button class="icon-button" type="button" data-step="-1" aria-label="Previous design"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <span class="viewer__count" aria-live="polite">1 / 11</span>
+            <button class="icon-button" type="button" data-step="1" aria-label="Next design"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </figure>
+        <ul class="viewer__thumbs">
+          <li aria-current="true"><a class="thumb" href="images/design/design-01.png"><img src="images/design/thumbnails/design-01.png" width="300" height="200" loading="lazy" alt="Design placeholder"></a>
+            <div class="caption"><strong>Lorem Ipsum</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</div></li>
+          <li><a class="thumb" href="images/design/design-02.png"><img src="images/design/thumbnails/design-02.png" width="300" height="200" loading="lazy" alt="Design placeholder"></a>
+            <div class="caption"><strong>Dolor Sit Amet</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</div></li>
+          <li><a class="thumb" href="images/design/design-03.png"><img src="images/design/thumbnails/design-03.png" width="300" height="200" loading="lazy" alt="Design placeholder"></a>
+            <div class="caption"><strong>Consectetur Adipiscing</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</div></li>
+          <li><a class="thumb" href="images/design/design-04.png"><img src="images/design/thumbnails/design-04.png" width="300" height="200" loading="lazy" alt="Design placeholder"></a>
+            <div class="caption"><strong>Sed Do Eiusmod</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</div></li>
+          <li><a class="thumb" href="images/design/design-05.png"><img src="images/design/thumbnails/design-05.png" width="300" height="200" loading="lazy" alt="Design placeholder"></a>
+            <div class="caption"><strong>Tempor Incididunt</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</div></li>
+          <li><a class="thumb" href="images/design/design-06.png"><img src="images/design/thumbnails/design-06.png" width="300" height="200" loading="lazy" alt="Design placeholder"></a>
+            <div class="caption"><strong>Ut Labore</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</div></li>
+          <li><a class="thumb" href="images/design/design-07.png"><img src="images/design/thumbnails/design-07.png" width="300" height="200" loading="lazy" alt="Design placeholder"></a>
+            <div class="caption"><strong>Magna Aliqua</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</div></li>
+          <li><a class="thumb" href="images/design/design-08.png"><img src="images/design/thumbnails/design-08.png" width="300" height="200" loading="lazy" alt="Design placeholder"></a>
+            <div class="caption"><strong>Ut Enim</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</div></li>
+          <li><a class="thumb" href="images/design/design-09.png"><img src="images/design/thumbnails/design-09.png" width="300" height="200" loading="lazy" alt="Design placeholder"></a>
+            <div class="caption"><strong>Minim Veniam</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</div></li>
+          <li><a class="thumb" href="images/design/design-10.png"><img src="images/design/thumbnails/design-10.png" width="300" height="200" loading="lazy" alt="Design placeholder"></a>
+            <div class="caption"><strong>Quis Nostrud</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</div></li>
+          <li><a class="thumb" href="images/design/design-11.png"><img src="images/design/thumbnails/design-11.png" width="300" height="200" loading="lazy" alt="Design placeholder"></a>
+            <div class="caption"><strong>Exercitation Ullamco</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHOTOS ============ -->
+  <section id="photos" class="panel panel--photos" aria-labelledby="photos-h">
+    <div class="area">
+      <h2 id="photos-h" class="header">Photos</h2>
+    </div>
+    <div class="photo-wall">
+      <!-- One grid replaces the 6×4 table AND the hidden "extra photos" div. -->
+      <ul class="gallery gallery--photos" data-gallery="photos">
+        <li><a href="images/photos/01.jpg"><img src="images/photos/thumbnails/01.jpg" width="300" height="200" loading="lazy" alt="Photo 01"></a></li>
+        <li><a href="images/photos/02.jpg"><img src="images/photos/thumbnails/02.jpg" width="300" height="200" loading="lazy" alt="Photo 02"></a></li>
+        <li><a href="images/photos/03.jpg"><img src="images/photos/thumbnails/03.jpg" width="300" height="200" loading="lazy" alt="Photo 03"></a></li>
+        <li><a href="images/photos/04.jpg"><img src="images/photos/thumbnails/04.jpg" width="300" height="200" loading="lazy" alt="Photo 04"></a></li>
+        <li><a href="images/photos/05.jpg"><img src="images/photos/thumbnails/05.jpg" width="300" height="200" loading="lazy" alt="Photo 05"></a></li>
+        <li><a href="images/photos/06.jpg"><img src="images/photos/thumbnails/06.jpg" width="300" height="200" loading="lazy" alt="Photo 06"></a></li>
+        <li><a href="images/photos/07.jpg"><img src="images/photos/thumbnails/07.jpg" width="300" height="200" loading="lazy" alt="Photo 07"></a></li>
+        <li><a href="images/photos/08.jpg"><img src="images/photos/thumbnails/08.jpg" width="300" height="200" loading="lazy" alt="Photo 08"></a></li>
+        <li><a href="images/photos/09.jpg"><img src="images/photos/thumbnails/09.jpg" width="300" height="200" loading="lazy" alt="Photo 09"></a></li>
+        <li><a href="images/photos/10.jpg"><img src="images/photos/thumbnails/10.jpg" width="300" height="200" loading="lazy" alt="Photo 10"></a></li>
+        <li><a href="images/photos/11.jpg"><img src="images/photos/thumbnails/11.jpg" width="300" height="200" loading="lazy" alt="Photo 11"></a></li>
+        <li><a href="images/photos/12.jpg"><img src="images/photos/thumbnails/12.jpg" width="300" height="200" loading="lazy" alt="Photo 12"></a></li>
+        <li><a href="images/photos/13.jpg"><img src="images/photos/thumbnails/13.jpg" width="300" height="200" loading="lazy" alt="Photo 13"></a></li>
+        <li><a href="images/photos/14.jpg"><img src="images/photos/thumbnails/14.jpg" width="300" height="200" loading="lazy" alt="Photo 14"></a></li>
+        <li><a href="images/photos/15.jpg"><img src="images/photos/thumbnails/15.jpg" width="300" height="200" loading="lazy" alt="Photo 15"></a></li>
+        <li><a href="images/photos/16.jpg"><img src="images/photos/thumbnails/16.jpg" width="300" height="200" loading="lazy" alt="Photo 16"></a></li>
+        <li><a href="images/photos/17.jpg"><img src="images/photos/thumbnails/17.jpg" width="300" height="200" loading="lazy" alt="Photo 17"></a></li>
+        <li><a href="images/photos/18.jpg"><img src="images/photos/thumbnails/18.jpg" width="300" height="200" loading="lazy" alt="Photo 18"></a></li>
+        <li><a href="images/photos/19.jpg"><img src="images/photos/thumbnails/19.jpg" width="300" height="200" loading="lazy" alt="Photo 19"></a></li>
+        <li><a href="images/photos/20.jpg"><img src="images/photos/thumbnails/20.jpg" width="300" height="200" loading="lazy" alt="Photo 20"></a></li>
+        <li><a href="images/photos/21.jpg"><img src="images/photos/thumbnails/21.jpg" width="300" height="200" loading="lazy" alt="Photo 21"></a></li>
+        <li><a href="images/photos/22.jpg"><img src="images/photos/thumbnails/22.jpg" width="300" height="200" loading="lazy" alt="Photo 22"></a></li>
+        <li><a href="images/photos/23.jpg"><img src="images/photos/thumbnails/23.jpg" width="300" height="200" loading="lazy" alt="Photo 23"></a></li>
+        <li><a href="images/photos/24.jpg"><img src="images/photos/thumbnails/24.jpg" width="300" height="200" loading="lazy" alt="Photo 24"></a></li>
+        <li><a href="images/photos/25.jpg"><img src="images/photos/thumbnails/25.jpg" width="300" height="200" loading="lazy" alt="Photo 25"></a></li>
+        <li><a href="images/photos/26.jpg"><img src="images/photos/thumbnails/26.jpg" width="300" height="200" loading="lazy" alt="Photo 26"></a></li>
+        <li><a href="images/photos/27.jpg"><img src="images/photos/thumbnails/27.jpg" width="300" height="200" loading="lazy" alt="Photo 27"></a></li>
+        <li><a href="images/photos/28.jpg"><img src="images/photos/thumbnails/28.jpg" width="300" height="200" loading="lazy" alt="Photo 28"></a></li>
+        <li><a href="images/photos/29.jpg"><img src="images/photos/thumbnails/29.jpg" width="300" height="200" loading="lazy" alt="Photo 29"></a></li>
+        <li><a href="images/photos/30.jpg"><img src="images/photos/thumbnails/30.jpg" width="300" height="200" loading="lazy" alt="Photo 30"></a></li>
+        <li><a href="images/photos/31.jpg"><img src="images/photos/thumbnails/31.jpg" width="300" height="200" loading="lazy" alt="Photo 31"></a></li>
+        <li><a href="images/photos/32.jpg"><img src="images/photos/thumbnails/32.jpg" width="300" height="200" loading="lazy" alt="Photo 32"></a></li>
+        <li><a href="images/photos/33.jpg"><img src="images/photos/thumbnails/33.jpg" width="300" height="200" loading="lazy" alt="Photo 33"></a></li>
+        <li><a href="images/photos/34.jpg"><img src="images/photos/thumbnails/34.jpg" width="300" height="200" loading="lazy" alt="Photo 34"></a></li>
+        <li><a href="images/photos/35.jpg"><img src="images/photos/thumbnails/35.jpg" width="300" height="200" loading="lazy" alt="Photo 35"></a></li>
+        <li><a href="images/photos/36.jpg"><img src="images/photos/thumbnails/36.jpg" width="300" height="200" loading="lazy" alt="Photo 36"></a></li>
+        <li><a href="images/photos/37.jpg"><img src="images/photos/thumbnails/37.jpg" width="300" height="200" loading="lazy" alt="Photo 37"></a></li>
+        <li><a href="images/photos/38.jpg"><img src="images/photos/thumbnails/38.jpg" width="300" height="200" loading="lazy" alt="Photo 38"></a></li>
+        <li><a href="images/photos/39.jpg"><img src="images/photos/thumbnails/39.jpg" width="300" height="200" loading="lazy" alt="Photo 39"></a></li>
+        <li><a href="images/photos/40.jpg"><img src="images/photos/thumbnails/40.jpg" width="300" height="200" loading="lazy" alt="Photo 40"></a></li>
+        <li><a href="images/photos/41.jpg"><img src="images/photos/thumbnails/41.jpg" width="300" height="200" loading="lazy" alt="Photo 41"></a></li>
+        <li><a href="images/photos/42.jpg"><img src="images/photos/thumbnails/42.jpg" width="300" height="200" loading="lazy" alt="Photo 42"></a></li>
+        <li><a href="images/photos/43.jpg"><img src="images/photos/thumbnails/43.jpg" width="300" height="200" loading="lazy" alt="Photo 43"></a></li>
+        <li><a href="images/photos/44.jpg"><img src="images/photos/thumbnails/44.jpg" width="300" height="200" loading="lazy" alt="Photo 44"></a></li>
+        <li><a href="images/photos/45.jpg"><img src="images/photos/thumbnails/45.jpg" width="300" height="200" loading="lazy" alt="Photo 45"></a></li>
+        <li><a href="images/photos/46.jpg"><img src="images/photos/thumbnails/46.jpg" width="300" height="200" loading="lazy" alt="Photo 46"></a></li>
+        <li><a href="images/photos/47.jpg"><img src="images/photos/thumbnails/47.jpg" width="300" height="200" loading="lazy" alt="Photo 47"></a></li>
+        <li><a href="images/photos/48.jpg"><img src="images/photos/thumbnails/48.jpg" width="300" height="200" loading="lazy" alt="Photo 48"></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="panel" aria-labelledby="contact-h">
+    <div class="area two-col">
+      <div>
+        <h2 id="contact-h" class="header">Contact</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <dl class="handles">
+          <dt>E-mail</dt><dd><a href="mailto:lorem@example.com">lorem@example.com</a></dd>
+        </dl>
+        <ul class="social">
+          <li><a href="https://github.com/twoHumpStack" rel="me">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/micahtravisano" rel="me">LinkedIn</a></li>
+        </ul>
+        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+        <h3 class="subhead">Contact Form</h3>
+        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis.</p>
+      </div>
+      <div>
+        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+        <!-- Demo only: the form never sends. js/main.js stops it and shows a note. -->
+        <form class="contact-form" method="post" action="#">
+          <input type="hidden" name="subject" value="Contact Form from retro.mtravisano.io">
+          <label for="name">Name</label>
+          <input class="field field--name" type="text" id="name" name="name" autocomplete="name" required>
+          <label for="email">E-mail</label>
+          <input class="field field--email" type="email" id="email" name="email" autocomplete="email" required>
+          <label for="website">Website</label>
+          <input class="field field--website" type="url" id="website" name="website" placeholder="https://">
+          <label for="message">Message</label>
+          <textarea class="field field--message" id="message" name="message" rows="4" required></textarea>
+          <!-- Honeypot: invisible to people, filled in by spam bots. Replaces the CAPTCHA image. -->
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          <div class="form-buttons">
+            <button type="submit">Send!</button>
+            <button type="reset">Clear?</button>
+          </div>
+          <p class="form-note" role="status" hidden>This is a demo, so nothing was sent. Lorem ipsum!</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Photo viewer (replaces Highslide). <dialog> gives us the dimmed
+     backdrop, focus handling and Esc-to-close for free. -->
+<dialog class="lightbox" aria-label="Photo viewer">
+  <figure class="lightbox__stage">
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+  <div class="lightbox__controls">
+    <button class="icon-button" type="button" data-step="-1" aria-label="Previous photo"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" data-play aria-pressed="false">Play</button>
+    <button class="icon-button" type="button" data-step="1" aria-label="Next photo"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="lightbox__count" aria-live="polite"></span>
+    <button type="button" data-close>Close ✕</button>
+  </div>
+  <!-- Thumbstrip: filled in by main.js from the gallery's own thumbnails. -->
+  <ol class="lightbox__strip" aria-label="All photos"></ol>
+</dialog>
+
+</body>
+</html>

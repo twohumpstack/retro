@@ -1,0 +1,735 @@
+/* =========================================================
+   mtravisano.io: 2026 rebuild of the original style.css
+   Same colors, fonts and layout ideas; Grid instead of
+   tables, floats and absolute positioning.
+   Original values are noted in comments as "was: …".
+   ========================================================= */
+
+/* ---------- 1. Design tokens ----------
+   The brand colors stay exactly as you picked them for tiles and
+   decoration. Text uses slightly darker versions because the
+   originals are too light to read on the wood:
+     #EC008C on #E6E6E6 = 3.4:1   →  #C20074 = 4.7:1
+     #00AEEF on #E6E6E6 = 2.0:1   →  #006B94 = 4.8:1
+   (WCAG AA asks for 4.5:1 for normal text.)
+   To go back to the originals, set --pink-text and --cyan-text
+   to var(--pink) and var(--cyan). */
+:root {
+  --pink: #ec008c;
+  --cyan: #00aeef;
+  --pink-tile: rgb(236 0 140 / 0.5);   /* was: 1_02-2.png, a 1×1 pixel */
+  --cyan-tile: rgb(0 174 239 / 0.5);   /* was: 1_02.png */
+  --pink-text: #c20074;
+  --cyan-text: #006b94;
+  --ink: #111;
+  --tile-text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);  /* helps white text on the tiles */
+
+  --font-body: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-link: Verdana, Geneva, sans-serif;
+  --font-accent: Georgia, "Times New Roman", serif;
+  --font-head: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+
+  /* Shared measurements: rem for scalable spacing/layout/breakpoints,
+     px only for hairline borders, shadows and crisp corner geometry. */
+  --gap: 0.625rem;                      /* 10px — was: cellspacing="10" */
+  --radius: 6px;                        /* ONE corner size for tiles, frames, buttons and fields */
+  --nav-row-h: 3rem;                    /* single row of the sticky bar */
+  --nav-h: var(--nav-row-h);            /* total bar height (2 rows on phones without JS) */
+
+  /* Shared transition timings (disabled under prefers-reduced-motion). */
+  --t-fast: 0.2s;
+  --t-ui: 0.3s;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  /* was: 10pt (≈13px). 1rem = the reader's own default, usually 16px. */
+  font: 1rem/1.6 var(--font-body);
+  color: var(--ink);
+  background: #e6e6e6 url("../images/layout/wood.png");   /* tiled, as before */
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* was: cursor: help. That's the question-mark cursor, which tells
+   people "this explains something". Links get the normal pointer. */
+a {
+  color: var(--pink-text);
+  font-family: var(--font-link);
+  font-size: 0.95em;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;   /* reserves the space so hover doesn't shift text */
+}
+a:hover, a:focus-visible { border-bottom-color: var(--cyan); }
+
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+b, strong { color: var(--cyan-text); font-family: var(--font-accent); font-weight: bold; }
+i, em     { color: var(--pink-text); font-family: var(--font-accent); font-style: italic; }
+
+.header, .subhead {
+  font-family: var(--font-head);
+  font-stretch: condensed;
+  font-weight: normal;
+  text-transform: uppercase;
+  padding-inline-start: clamp(0rem, 8vw - 2rem, 3.75rem);   /* was: padding-left: 60px */
+  margin: 0 0 0.5rem;
+}
+.header  { color: var(--cyan-text); font-size: 1.85rem; }                        /* was: 22pt */
+.subhead { color: var(--pink-text); font-size: 1.35rem; margin-top: 1.25rem; }   /* was: 16pt */
+
+/* Hidden on screen, still read by screen readers. */
+.visually-hidden,
+.hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- 3. Sections: stacked, scrolling top to bottom ----------
+   The original was a side-scroller (every section placed 2000px
+   apart with position: absolute). Now the sections are rows in a
+   grid and the page scrolls normally on every screen size. */
+html { scroll-behavior: smooth; }
+
+.panels { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  /* When a link jumps here, stop below the sticky nav
+     instead of hiding the heading underneath it. */
+  scroll-margin-top: var(--nav-h);
+}
+.panel--index {
+  min-height: 100vh;
+  min-height: 100dvh;           /* dvh = ignores mobile browser toolbars */
+  scroll-margin-top: 0;
+}
+
+/* Equal vertical spacing on every content section (3rem top + 3rem bottom = 6rem
+   between sections). Because 3rem matches --nav-row-h, jumping to any section
+   also keeps empty wood behind the see-through sticky bar on desktop. */
+.panel:not(.panel--index) { padding-block: var(--nav-row-h); }
+
+/* Keep the last section tall enough to fill the viewport below the nav so
+   jumping to #contact lands cleanly at the top and highlights in the nav. */
+.panel:last-of-type {
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100dvh - var(--nav-h));
+}
+
+/* ---------- 4. Site nav: the bar across the top ----------
+   position: sticky = scrolls normally until it reaches the top
+   of the screen, then stays pinned there. Because it comes right
+   after the splash in the HTML, it "begins" after the splash. */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+.site-nav li { flex: 1; display: flex; }    /* equal-width tiles */
+
+.site-nav a {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: var(--nav-row-h);
+  padding: 0 0.75rem;
+  border: 0;
+  background: var(--cyan-tile);   /* half-transparent: the page shows through as it scrolls under */
+  color: #fff;
+  font: 1.05rem var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  text-shadow: var(--tile-text-shadow);
+  transition: background-color var(--t-ui);
+}
+.site-nav a:hover,
+.site-nav a:focus-visible { background: var(--pink-tile); }
+/* No borders or outlines on the bar. Keyboard users still see where
+   they are, because a focused link turns pink, same as hover. */
+.site-nav a:focus-visible { outline: none; }
+
+/* Current section: stays pink, like a hover that doesn't go away.
+   The italic Georgia (from your original menu) is a second cue for
+   anyone who can't easily tell the pink from the blue. */
+.site-nav a[aria-current="page"] {
+  background: var(--pink-tile);
+  font-family: var(--font-accent);
+  font-style: italic;
+}
+/* The current link is already pink, so turning pink on focus shows
+   nothing. A thin white ring inside the tile marks keyboard focus there. */
+.site-nav a[aria-current="page"]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -6px;
+}
+
+/* The menu button only exists on phones (see below). */
+.nav-toggle { display: none; }
+.nav-scrim[hidden] { display: none; }
+
+/* ---------- 4b. Phones: a drop-down tile ----------
+   Five links don't fit across a phone, so below 40rem (640px) the bar
+   becomes a single tile that drops down under the menu button. */
+@media (max-width: 39.99875rem) {
+  /* Without JavaScript the button can't work, so the bar wraps onto
+     two 3rem rows (6rem total) while each link stays --nav-row-h tall. */
+  :root { --nav-h: calc(var(--nav-row-h) * 2); }
+  .site-nav ul { flex-wrap: wrap; }
+  .site-nav li { flex: 1 1 33%; }
+
+  /* ---- With JavaScript: one tile that drops down ----
+     A single rounded cyan tile on the left, just under the menu
+     button, holding the links as a list. */
+  .js .site-nav {
+    position: fixed;
+    top: 4rem;                                /* just under the menu button */
+    left: 0.75rem;                            /* lined up with the button */
+    width: min(13rem, calc(100vw - 1.5rem));
+    max-height: calc(100vh - 4.75rem);
+    max-height: calc(100dvh - 4.75rem);       /* stays reachable on short landscape screens */
+    overflow-y: auto;
+    /* No background here: each row carries the cyan itself (below).
+       If the tile were cyan AND a hovered row pink, the two
+       see-through colors would stack and mix into purple. */
+    border-radius: var(--radius);
+    /* Hidden state: clipped away from the bottom up, so the tile looks
+       rolled up under the button. "round" keeps the corners rounded
+       while it unrolls. */
+    clip-path: inset(0 0 100% 0 round var(--radius));
+    visibility: hidden;                       /* so Tab can't reach links you can't see */
+    /* Closing: roll up first, THEN hide (the delay on visibility). */
+    transition: clip-path var(--t-ui) ease, visibility 0s var(--t-ui);
+  }
+  .js .site-nav[data-open] {
+    clip-path: inset(0 0 0 0 round var(--radius));   /* fully unrolled */
+    visibility: visible;
+    /* Opening: show immediately, then unroll. */
+    transition: clip-path var(--t-ui) ease, visibility 0s;
+  }
+  .js .site-nav ul { flex-direction: column; flex-wrap: nowrap; }
+  .js .site-nav li { flex: none; }
+  .js .site-nav a {
+    place-items: center start;                /* text on the left, like a list */
+    min-height: 0;
+    padding: 0.75rem 1rem;
+    font-size: 1.15rem;
+    background: var(--cyan-tile);             /* rows sit edge to edge, so together they read as one tile */
+  }
+  .js .site-nav a:hover,
+  .js .site-nav a:focus-visible { background: var(--pink-tile); }   /* one row turns pink */
+  .js .site-nav a[aria-current="page"] { background: var(--pink-tile); }
+
+  /* Lock background scrolling while the drop-down menu is open. */
+  body:has(.site-nav[data-open]) { overflow: hidden; }
+
+  /* The menu button: a small cyan tile, pink on hover. */
+  .js .nav-toggle {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 110;                        /* above the menu, so it can close it */
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--cyan-tile);
+    cursor: pointer;
+    transition: background-color var(--t-ui), opacity var(--t-ui), visibility var(--t-ui);
+  }
+  .js .nav-toggle:hover,
+  .js .nav-toggle:focus-visible,
+  .js .nav-toggle[aria-expanded="true"] { background: var(--pink-tile); }
+
+  /* Like the bar on bigger screens, the button only appears after
+     the splash. main.js adds .at-index while the splash is showing. */
+  .at-index .nav-toggle:not([aria-expanded="true"]) { opacity: 0; visibility: hidden; }
+
+  /* Three bars drawn with one span and its ::before/::after. */
+  .nav-toggle__bars,
+  .nav-toggle__bars::before,
+  .nav-toggle__bars::after {
+    display: block;
+    width: 1.375rem;
+    height: 2px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+    transition: rotate var(--t-ui), translate var(--t-ui);
+  }
+  .nav-toggle__bars { position: relative; }
+  .nav-toggle__bars::before,
+  .nav-toggle__bars::after { content: ""; position: absolute; left: 0; }
+  .nav-toggle__bars::before { translate: 0 -7px; }
+  .nav-toggle__bars::after  { translate: 0 7px; }
+
+  /* When open, the bars turn into an ✕. */
+  [aria-expanded="true"] .nav-toggle__bars { background: transparent; box-shadow: none; }
+  [aria-expanded="true"] .nav-toggle__bars::before { translate: 0 0; rotate: 45deg; }
+  [aria-expanded="true"] .nav-toggle__bars::after  { translate: 0 0; rotate: -45deg; }
+
+  /* The layer behind the open menu: dims AND blurs the page, so the
+     white text on the see-through tile stays readable.
+     (The blur can't go on the tile itself: the menu's clip-path
+     animation makes it a "backdrop root", so a blur inside it can
+     only see the menu, not the page behind.) */
+  .nav-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgb(0 0 0 / 0.25);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Keep headings clear of the menu button while preserving the same 6rem
+     total spacing between sections (1.5rem bottom + 4.5rem top). */
+  .js .panel:not(.panel--index) {
+    scroll-margin-top: 0;
+    padding-top: 4.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .js .panel:last-of-type {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: 3rem;
+  }
+}
+
+/* ---------- 5. Index: full-screen 4×4 mosaic ----------
+   was: <table class="index"> at 100% × 100%, every cell 25% × 25%. */
+.panel--index { align-content: stretch; }
+
+.splash {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--gap);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    ".       about   .       .     "
+    "title   title   .       design"
+    ".       .       photos  .     "
+    "contact .       .       .     ";
+  gap: var(--gap);
+}
+
+.splash__title           { grid-area: title; }
+.splash__link--about     { grid-area: about; }
+.splash__link--design    { grid-area: design; }
+.splash__link--photos    { grid-area: photos; }
+.splash__link--contact   { grid-area: contact; }
+
+.splash__title, .splash__link, .splash__tile {
+  background: var(--cyan-tile);
+  border-radius: var(--radius);     /* was: border-radius: 3% */
+}
+
+/* The title spans two cells. The original split the site name across two
+   table cells. Here it's one heading, and this gradient
+   paints a --gap transparent seam down the middle so it still looks like
+   two tiles. */
+.splash__title {
+  margin: 0;
+  padding: 0.25rem 0;
+  background: linear-gradient(to right,
+    var(--cyan-tile) calc(50% - var(--gap) / 2),
+    transparent      calc(50% - var(--gap) / 2) calc(50% + var(--gap) / 2),
+    var(--cyan-tile) calc(50% + var(--gap) / 2));
+  color: #fff;
+  font: clamp(1rem, 6vw, 5rem)/1 var(--font-body);   /* was: 60pt. Fits "mtravisano.io" on a 320px phone */
+  text-transform: lowercase;
+  text-align: center;
+  text-shadow: var(--tile-text-shadow);
+  white-space: nowrap;
+}
+
+/* was: td.off / td.on, swapped with onmouseover. */
+.splash__link {
+  display: grid;
+  place-items: end;                 /* was: vertical-align: bottom + align="right" */
+  padding: clamp(0.375rem, 1.5vw, var(--gap));
+  border: 0;
+  color: #fff;
+  font: clamp(0.8125rem, 2.4vw, 1.5rem) var(--font-body);   /* was: 18pt. Fits "contact" inside a 320px cell */
+  text-transform: lowercase;
+  text-shadow: var(--tile-text-shadow);
+  transition: background-color var(--t-fast);
+}
+.splash__link:hover,
+.splash__link:focus-visible { background: var(--pink-tile); }
+
+/* ---------- 6. About & Contact: text straight on the wood ---------- */
+.area {
+  padding: 0 clamp(1rem, 4vw, 2rem);
+  width: 100%;
+  max-width: 56.25rem;              /* 900px — one shared width so every section's heading aligns */
+  justify-self: center;
+}
+
+/* was: .left / .right at 49% each, floated. */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem 2rem;
+}
+.two-col p { margin: 0 0 1rem; }
+.two-col p:last-child { margin-bottom: 0; }
+
+@media (min-width: 40rem) {
+  .two-col p { text-align: justify; }   /* justify only where lines are long enough */
+}
+
+.about-photo {
+  width: 100%;
+  border: 1px solid #ccc;            /* same frame as the Design stage and thumbnails */
+  border-radius: var(--radius);
+  padding: 2px;
+  margin: 0 0 1rem;
+}
+
+/* ---------- 7. Design: the Galleriffic layout as a grid ----------
+   was: thumbnails floated left at 300px, slideshow floated right at 550px. */
+
+.viewer {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-areas: "stage" "thumbs";     /* phones: big image first */
+}
+@media (min-width: 47.5rem) {
+  .viewer {
+    grid-template-columns: 17.5rem minmax(0, 1fr);   /* 280px thumbnail column */
+    grid-template-areas: "thumbs stage";             /* desktop: thumbnails on the left */
+    align-items: start;
+  }
+}
+
+.viewer__stage  { grid-area: stage; margin: 0; }
+.viewer__thumbs { grid-area: thumbs; }
+
+.viewer__stage img {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  padding: 2px;
+}
+.viewer__stage figcaption { padding: 0.75rem 0 0; }
+.viewer__stage figcaption strong { display: block; font-size: 1.2rem; }
+.viewer__controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+html:not(.js) .viewer__controls { display: none; }
+
+.viewer__count,
+.lightbox__count { font-size: 0.9rem; }
+
+/* :where() keeps base button specificity low so .icon-button and
+   .lightbox__strip button can override padding cleanly. */
+:where(.viewer__controls, .lightbox, .contact-form) button {
+  border-radius: var(--radius);
+  font: bold 0.95rem var(--font-accent);
+  color: var(--cyan-text);
+  background: rgb(255 255 255 / 0.6);
+  border: 1px solid #818181;
+  padding: 0.375rem 0.75rem;
+  cursor: pointer;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+/* Hover colors only where there's a real mouse: on touch screens :hover
+   "sticks" after a tap, which would leave a button looking pressed. */
+@media (hover: hover) {
+  .viewer__controls button:hover,
+  .contact-form button:hover { color: var(--pink-text); border-color: var(--pink); }
+}
+
+/* Touch screens: grow the small buttons and the social tiles to the
+   recommended 44px (2.75rem) tap size. Mouse users see no change. */
+@media (pointer: coarse) {
+  :where(.viewer__controls, .lightbox__controls, .form-buttons) button,
+  .social a { min-height: 2.75rem; min-width: 2.75rem; }
+  .social a { display: grid; place-items: center; }
+}
+
+.viewer__thumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
+  gap: var(--gap);
+}
+.viewer__thumbs a.thumb {
+  border-radius: var(--radius);
+  display: block;
+  padding: 2px;
+  border: 1px solid #ccc;           /* was: a.thumb in galleriffic-2.css */
+}
+.viewer__thumbs img {
+  width: 100%;
+  border-radius: calc(var(--radius) - 2px);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  opacity: 0.67;                    /* was: the opacityrollover plugin */
+  transition: opacity var(--t-fast);
+}
+.viewer__thumbs a:hover img,
+.viewer__thumbs a:focus-visible img,
+.viewer__thumbs [aria-current] img { opacity: 1; }
+.viewer__thumbs [aria-current] a.thumb { background: var(--pink-tile); }   /* was: li.selected */
+
+.viewer__thumbs .caption { font-size: 0.8rem; margin-top: 0.25rem; }
+/* main.js adds class="js" to <html>. With JavaScript on, captions
+   live in the stage; with it off, they stay under each thumbnail. */
+.js .viewer__thumbs .caption { display: none; }
+
+/* ---------- 8. Photos: the full-bleed wall ----------
+   was: a 6×4 table filling the screen, black cells, images at 100%. */
+.photo-wall { background: #000; }
+
+.gallery--photos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* Fixed column counts (2, 4, 6, 8) that all divide 48 evenly,
+     so the last row is always full: no empty black squares. */
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 40rem)   { .gallery--photos { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 62.5rem) { .gallery--photos { grid-template-columns: repeat(6, 1fr); } }
+@media (min-width: 100rem)  { .gallery--photos { grid-template-columns: repeat(8, 1fr); } }
+.gallery--photos a { display: block; border: 0; }
+.gallery--photos a:focus-visible { outline-offset: -3px; }   /* inset ring avoids edge clipping/overflow */
+.gallery--photos img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: opacity var(--t-fast);
+}
+.gallery--photos a:hover img,
+.gallery--photos a:focus-visible img { opacity: 0.75; }
+
+/* ---------- 9. Photo viewer (replaces Highslide) ----------
+   Your Highslide setup was: 'dark borderless floating-caption',
+   dimming 0.75, text controls centered at the bottom, and a
+   horizontal thumbstrip along the bottom of the screen.
+   Here it's a full-screen <dialog> laid out as three grid rows. */
+.lightbox {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem 1rem 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+.lightbox[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto;   /* photo | controls | thumbstrip */
+  justify-items: center;
+  gap: 0.75rem;
+}
+.lightbox::backdrop { background: rgb(0 0 0 / 0.75); }   /* was: hs.dimmingOpacity = .75 */
+body:has(.lightbox[open]) { overflow: hidden; }
+
+.lightbox__stage {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  touch-action: pan-y pinch-zoom;        /* sideways swipes go to main.js (next/previous photo) */
+}
+.lightbox__stage img {
+  align-self: center;
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+  background: #111;                      /* was: .dark */
+  transition: opacity 0.4s;              /* was: hs.transitions = ['expand', 'crossfade'] */
+}
+.lightbox__stage img.is-fading { opacity: 0; }
+.lightbox__stage figcaption { font-weight: bold; padding-top: 0.5rem; }   /* was: .floating-caption */
+.lightbox__stage figcaption:empty { display: none; }
+
+.lightbox__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+.lightbox__count { min-width: 4.5em; text-align: center; }
+.lightbox button { background: rgb(17 17 17 / 0.8); color: #fff; border-color: #555; }
+.lightbox button[aria-pressed="true"] { color: var(--pink); border-color: var(--pink); }
+@media (hover: hover) {
+  .lightbox button:hover { color: var(--pink); border-color: var(--pink); }
+}
+
+/* The thumbstrip: one row that scrolls sideways, snapping to thumbnails. */
+.lightbox__strip {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0 0.75rem;
+  width: 100%;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.lightbox__strip li { flex: 0 0 auto; scroll-snap-align: center; }
+.lightbox__strip button {
+  border-radius: var(--radius);
+  display: block;
+  padding: 2px;
+  background: none;
+  border: 2px solid transparent;
+}
+.lightbox__strip img {
+  border-radius: calc(var(--radius) - 2px);   /* inner corner = outer corner minus the padding */
+  width: 4.75rem;                             /* matches the Design thumbnail minimum */
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  opacity: 0.67;
+  transition: opacity var(--t-fast);
+}
+.lightbox__strip [aria-current] button { border-color: var(--pink); }
+.lightbox__strip [aria-current] img,
+.lightbox__strip button:hover img,
+.lightbox__strip button:focus-visible img { opacity: 1; }
+
+/* ---------- 10. Contact ---------- */
+.handles {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 1rem;
+}
+.handles dt { color: var(--cyan-text); font: bold 1rem var(--font-accent); }
+.handles dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Social links as a row of small tiles, in the same cyan/pink as the splash. */
+.social {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;           /* buttons centered in the column */
+  gap: 0.5rem;
+}
+.social a {
+  display: block;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--cyan-tile);
+  color: #fff;
+  text-shadow: var(--tile-text-shadow);
+  transition: background-color var(--t-fast);
+}
+.social a:hover, .social a:focus-visible { background: var(--pink-tile); }
+
+.contact-form {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+.contact-form label {
+  color: var(--cyan-text);
+  font: bold 1rem var(--font-accent);
+  text-align: right;
+}
+.form-buttons { grid-column: 2; display: flex; gap: 0.75rem; }
+
+@media (max-width: 30rem) {
+  .contact-form { grid-template-columns: minmax(0, 1fr); }
+  .contact-form label { text-align: left; }
+  .form-buttons { grid-column: 1; }
+}
+
+/* Plain fields: a cyan border that turns pink on hover and while
+   you're typing. (was: a hand-drawn background image per field,
+   swapped with onmouseover.) */
+.field {
+  width: 100%;
+  font: 1rem var(--font-body);
+  color: var(--ink);
+  padding: 0.5rem 0.75rem;
+  background: rgb(255 255 255 / 0.6);
+  border: 2px solid var(--cyan);
+  border-radius: var(--radius);
+  transition: border-color var(--t-ui), box-shadow var(--t-ui);
+}
+.field:hover { border-color: var(--pink); }
+.field:focus {
+  border-color: var(--pink);
+  outline: none;                               /* replaced by the glow below, so focus is still visible */
+  box-shadow: 0 0 0 3px var(--pink-tile);
+}
+.field--message { resize: vertical; min-height: 6rem; }
+
+/* Demo note under the contact form (shown by js/main.js).
+   Spans all grid columns so it never stretches the label column. */
+.contact-form .form-note {
+  grid-column: 1 / -1;
+  margin: 0.5rem 0 0;
+  font-style: italic;
+}
+
+/* Arrow buttons: an SVG chevron instead of text.
+   The chevron's line uses currentColor, so it turns pink on hover with the text color. */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.375rem 0.5rem;
+}
+.icon-button .icon {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- 11. Reduced motion ----------
+   Placed last so it disables every transition, animation and smooth
+   scroll across the entire stylesheet (including visibility delays). */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

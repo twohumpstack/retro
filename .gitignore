@@ -1,0 +1,5 @@
+# macOS's hidden folder files
+.DS_Store
+
+# Personal change notes: kept on this computer only
+CHANGES.md
