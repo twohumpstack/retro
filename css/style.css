@@ -361,6 +361,17 @@ html { scroll-behavior: smooth; }
   white-space: nowrap;
 }
 
+/* "EST. 2010" under the name. Written "Est." in the HTML so screen readers
+   say the word, and uppercased here. Sized from the title, so it scales with it. */
+.splash__subtitle {
+  display: block;
+  margin-top: 0.35em;
+  font-size: max(0.6875rem, 0.3em);   /* never below 11px on phones */
+  letter-spacing: 0.25em;
+  padding-left: 0.25em;               /* balances the trailing letter-space so it centers */
+  text-transform: uppercase;
+}
+
 /* was: td.off / td.on, swapped with onmouseover. */
 .splash__link {
   display: grid;
